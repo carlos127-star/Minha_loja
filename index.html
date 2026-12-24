@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mac Ceel e Beleza</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap');
+
+        :root {
+            --bg-dark: #07070f;
+            --card-bg: #121224;
+            --neon-cyan: #00f3ff;
+            --neon-pink: #ff007f;
+            --neon-gold: #ffb300;
+            --text-main: #ffffff;
+            --text-muted: #a0a0b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Rajdhani', sans-serif;
+            min-height: 100vh;
+            padding-bottom: 100px;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(0, 243, 255, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(255, 0, 127, 0.1) 0%, transparent 40%);
+        }
+
+        .floating-mascot {
+            position: fixed;
+            font-size: 2rem;
+            z-index: 10;
+            pointer-events: none;
+            filter: drop-shadow(0 0 10px var(--neon-cyan));
+            user-select: none;
+        }
+
+        .mascot-left { bottom: 18px; left: 12px; animation: bounceDance 2.4s ease-in-out infinite; }
+        .mascot-right { bottom: 18px; right: 12px; filter: drop-shadow(0 0 10px var(--neon-pink)); animation: floatWave 3s ease-in-out infinite; }
+
+        .mascot-track {
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+            height: 28px;
+            margin-top: 6px;
+            pointer-events: none;
+        }
+
+        .mascot-top-walk {
+            display: inline-block;
+            font-size: 1.5rem;
+            animation: walkAcross 11s linear infinite;
+            filter: drop-shadow(0 0 8px var(--neon-gold));
+            pointer-events: none;
+        }
+
+        @keyframes walkAcross {
+            0% { transform: translateX(-110%); }
+            50% { transform: translateX(110vw); }
+            50.01% { transform: translateX(110vw) scaleX(-1); }
+            100% { transform: translateX(-110%) scaleX(-1); }
+        }
+
+        @keyframes bounceDance {
+            0%, 100% { transform: translateY(0) rotate(-6deg); }
+            25% { transform: translateY(-14px) rotate(6deg); }
+            50% { transform: translateY(-4px) rotate(-4deg); }
+            75% { transform: translateY(-16px) rotate(8deg); }
+        }
+
+        @keyframes floatWave {
+            0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+            50% { transform: translateY(-18px) rotate(12deg) scale(1.1); }
+        }
+
+        header {
+            background: #121224;
+            border-bottom: 2px solid var(--neon-cyan);
+            padding: 16px 15px 10px;
+            text-align: center;
+            position: relative;
+            z-index: 20;
+            box-shadow: 0 0 24px rgba(0, 243, 255, 0.25);
+        }
+
+        .title-float-wrapper { display: inline-block; animation: titleFloat 3s ease-in-out infinite; }
+
+        header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.65rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, #00f3ff, #ff007f, #ffb300, #00f3ff);
+            background-size: 300% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shineText 4s linear infinite;
+        }
+
+        @keyframes titleFloat {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-6px) scale(1.03); }
+        }
+
+        @keyframes shineText { to { background-position: 300% center; } }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 10px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 50;
+            pointer-events: auto;
+        }
+
+        .tab-btn {
+            background: var(--card-bg);
+            color: var(--text-main);
+            border: 1px solid var(--neon-cyan);
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            cursor: pointer;
+            touch-action: manipulation;
+            pointer-events: auto;
+            text-transform: uppercase;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--neon-cyan);
+            color: #000;
+            box-shadow: 0 0 15px var(--neon-cyan);
+            font-weight: bold;
+        }
+
+        .tab-btn.defeito-tab {
+            border: 2px solid var(--neon-gold);
+            background: rgba(255, 179, 0, 0.22);
+            color: #ffe082;
+            font-weight: 800;
+            width: 100%;
+            max-width: 460px;
+        }
+
+        .tab-btn.defeito-tab.active, .tab-btn.defeito-tab:hover {
+            background: linear-gradient(90deg, #ff8f00, var(--neon-gold));
+            color: #000;
+        }
+
+        .tab-btn.admin-tab { border-color: var(--neon-pink); }
+        .tab-btn.admin-tab.active, .tab-btn.admin-tab:hover {
+            background: var(--neon-pink);
+            color: #fff;
+            box-shadow: 0 0 15px var(--neon-pink);
+        }
+
+        .search-container { padding: 0 15px 15px; max-width: 600px; margin: 0 auto; position: relative; z-index: 30; }
+        .search-input {
+            width: 100%; padding: 12px 15px; border-radius: 25px;
+            border: 1px solid rgba(0, 243, 255, 0.5); background: #121224;
+            color: #fff; font-size: 1rem; outline: none;
+        }
+
+        .tab-content { display: none; padding: 10px 15px; max-width: 1000px; margin: 0 auto; position: relative; z-index: 25; }
+        .tab-content.active { display: block; }
+
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; }
+        .product-card { background: var(--card-bg); border: 1px solid rgba(0, 243, 255, 0.3); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+        .product-card.beleza-card { border-color: rgba(255, 0, 127, 0.4); }
+        .product-img { width: 100%; height: 160px; object-fit: cover; background: #1a1a2e; }
+        .product-info { padding: 12px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .product-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 5px; }
+        .product-desc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px; }
+        .product-price { font-family: 'Orbitron', sans-serif; font-size: 1.05rem; color: var(--neon-cyan); margin-bottom: 10px; }
+        .beleza-card .product-price { color: var(--neon-pink); }
+
+        .buy-btn {
+            background: linear-gradient(90deg, #00c853, #00e676); color: #000; border: none; padding: 10px;
+            border-radius: 6px; font-weight: bold; font-family: 'Orbitron', sans-serif; font-size: 0.7rem;
+            cursor: pointer; width: 100%; text-transform: uppercase; text-align: center; text-decoration: none; display: block;
+        }
+
+        .delete-btn { background: #ff1744; color: #fff; border: none; padding: 8px; border-radius: 6px; margin-top: 8px; font-size: 0.8rem; cursor: pointer; width: 100%; }
+
+        .admin-box {
+            background: var(--card-bg); border: 1px solid var(--neon-pink); border-radius: 12px;
+            padding: 20px; max-width: 560px; margin: 0 auto; box-shadow: 0 0 20px rgba(255, 0, 127, 0.2);
+        }
+        .admin-box h2 { font-family: 'Orbitron', sans-serif; color: var(--neon-pink); text-align: center; margin-bottom: 10px; font-size: 1.15rem; }
+
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; margin-bottom: 6px; font-size: 0.95rem; color: var(--neon-cyan); }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 10px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.2);
+            background: #0b0b18; color: #fff; font-family: 'Rajdhani', sans-serif; font-size: 1rem;
+        }
+
+        .submit-btn {
+            background: linear-gradient(90deg, var(--neon-pink), var(--neon-cyan)); color: #fff; border: none; padding: 12px;
+            border-radius: 8px; font-family: 'Orbitron', sans-serif; font-weight: bold; width: 100%; cursor: pointer; text-transform: uppercase;
+        }
+
+        .modal-overlay {
+            display: none; position: fixed; inset: 0; background: rgba(3, 3, 10, 0.9);
+            z-index: 9999; padding: 16px; overflow-y: auto; align-items: center; justify-content: center;
+        }
+        .modal-overlay.open { display: flex; }
+
+        .modal-card {
+            background: var(--card-bg); border: 2px solid var(--neon-gold); border-radius: 14px;
+            padding: 20px; width: 100%; max-width: 520px; box-shadow: 0 0 28px rgba(255, 179, 0, 0.45);
+        }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+        .modal-header h2 { font-family: 'Orbitron', sans-serif; color: var(--neon-gold); font-size: 1rem; }
+        .close-modal-btn { background: #ff1744; color: #fff; border: none; border-radius: 8px; padding: 7px 12px; font-weight: bold; cursor: pointer; }
+
+        .defects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+        .defect-option {
+            display: flex; align-items: center; gap: 8px; background: #0b0b18;
+            border: 1px solid rgba(255, 179, 0, 0.4); padding: 10px; border-radius: 8px; cursor: pointer; font-size: 0.95rem;
+        }
+        .defect-option input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--neon-gold); }
+        .whatsapp-gold-btn { background: linear-gradient(90deg, #00c853, var(--neon-gold)); color: #000; font-weight: 900; margin-top: 6px; }
+
+        .empty-msg { text-align: center; color: var(--text-muted); padding: 40px 20px; grid-column: 1 / -1; font-size: 1.1rem; }
+        #preview-img { max-width: 100%; max-height: 150px; margin-top: 10px; border-radius: 8px; display: none; border: 1px solid var(--neon-cyan); }
+    </style>
+</head>
+<body>
+
+    <div class="floating-mascot mascot-left">🤖</div>
+    <div class="floating-mascot mascot-right">🕺</div>
+
+    <header>
+        <div class="title-float-wrapper">
+            <h1>✨ Mac Ceel e Beleza ✨</h1>
+        </div>
+        <div class="mascot-track">
+            <span class="mascot-top-walk">🤖📱 ✨ 💃💄</span>
+        </div>
+    </header>
+
+    <nav id="mainNav">
+        <button type="button" class="tab-btn active" data-tab="celulares">📱 Celulares</button>
+        <button type="button" class="tab-btn" data-tab="beleza">✨ Beleza & Cabelo</button>
+        <button type="button" class="tab-btn admin-tab" data-tab="admin">🔒 ADM</button>
+        <button type="button" id="btnAbrirDefeito" class="tab-btn defeito-tab">🛠️ Venda aqui o seu celular com defeito</button>
+    </nav>
+
+    <div class="search-container" id="search-box">
+        <input type="text" id="searchInput" class="search-input" placeholder="Buscar produto pelo nome...">
+    </div>
+
+    <section id="celulares" class="tab-content active">
+        <div class="product-grid" id="celulares-grid"></div>
+    </section>
+
+    <section id="beleza" class="tab-content">
+        <div class="product-grid" id="beleza-grid"></div>
+    </section>
+
+    <section id="admin" class="tab-content">
+        <div id="admin-login" class="admin-box">
+            <h2>Acesso Restrito</h2>
+            <div class="form-group">
+                <label>Digite a senha do ADM:</label>
+                <input type="password" id="admin-pass" placeholder="Senha">
+            </div>
+            <button type="button" class="submit-btn" id="btnLoginAdmin">Entrar</button>
+        </div>
+
+        <div id="admin-panel" class="admin-box" style="display: none;">
+            <h2>Cadastrar Produto</h2>
+            <div class="form-group">
+                <label>Categoria:</label>
+                <select id="prod-cat">
+                    <option value="celulares">Celulares Usados</option>
+                    <option value="beleza">Beleza & Cuidado de Cabelos</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Nome do Produto:</label>
+                <input type="text" id="prod-name" placeholder="Ex: iPhone 11 128GB ou Kit Hidratação">
+            </div>
+            <div class="form-group">
+                <label>Preço (R$):</label>
+                <input type="text" id="prod-price" placeholder="Ex: 1.500,00">
+            </div>
+            <div class="form-group">
+                <label>Descrição / Estado:</label>
+                <textarea id="prod-desc" rows="2" placeholder="Ex: Bateria 90%, acompanha carregador..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>Upload da Imagem:</label>
+                <input type="file" id="prod-img" accept="image/*">
+                <img id="preview-img" alt="Prévia">
+            </div>
+            <button type="button" class="submit-btn" id="btnAddProduct">Publicar no Site</button>
+            <button type="button" class="delete-btn" id="btnLogoutAdmin" style="background: #333;">Sair do ADM</button>
+        </div>
+    </section>
+
+    <div id="defeitoModal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>🛠️ Venda aqui o seu celular com defeito</h2>
+                <button type="button" class="close-modal-btn" id="btnFecharDefeito">✕</button>
+            </div>
+
+            <div class="form-group">
+                <label>Modelo do Celular:</label>
+                <input type="text" id="def-model" placeholder="Ex: Redmi Note 11, iPhone 8, Galaxy A12">
+            </div>
+
+            <div class="form-group">
+                <label>O que está estragado no telefone?</label>
+                <div class="defects-grid">
+                    <label class="defect-option"><input type="checkbox" class="defect-check" value="Tela"> Tela</label>
+                    <label class="defect-option"><input type="checkbox" class="defect-check" value="Bateria"> Bateria</label>
+                    <label class="defect-option"><input type="checkbox" class="defect-check" value="Conector do carregador"> Conector do carregador</label>
+                    <label class="defect-option"><input type="checkbox" class="defect-check" value="Botão de aumentar e abaixar"> Botão de aumentar e abaixar</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Mais detalhes do defeito (opcional):</label>
+                <textarea id="def-extra" rows="2" placeholder="Ex: não liga, tampa trincada, câmera ruim..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Valor que você quer (R$ - opcional):</label>
+                <input type="text" id="def-price" placeholder="Ex: 200,00 ou A combinar">
+            </div>
+
+            <button type="button" class="submit-btn whatsapp-gold-btn" id="btnEnviarDefeito">
+                Ir para o WhatsApp com os defeitos
+            </button>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const WHATSAPP_NUMBER = "5538999632935";
+            const ADMIN_PASSWORD = "6956";
+            let isAdminLogged = false;
+            let currentBase64Image = "";
+            let products = [];
+
+            try {
+                products = JSON.parse(localStorage.getItem("mac_ceel_products")) || [];
+            } catch (err) {
+                products = [];
+            }
+
+            function openTab(tabName) {
+                document.querySelectorAll(".tab-content").forEach(function (sec) {
+                    sec.classList.remove("active");
+                });
+                document.querySelectorAll("#mainNav .tab-btn[data-tab]").forEach(function (btn) {
+                    btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+                });
+
+                const target = document.getElementById(tabName);
+                if (target) target.classList.add("active");
+
+                document.getElementById("search-box").style.display = tabName === "admin" ? "none" : "block";
+                renderProducts();
+            }
+
+            document.querySelectorAll("#mainNav .tab-btn[data-tab]").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    openTab(btn.getAttribute("data-tab"));
+                });
+            });
+
+            const defeitoModal = document.getElementById("defeitoModal");
+            const btnAbrirDefeito = document.getElementById("btnAbrirDefeito");
+            const btnFecharDefeito = document.getElementById("btnFecharDefeito");
+
+            btnAbrirDefeito.addEventListener("click", function () {
+                defeitoModal.classList.add("open");
+                btnAbrirDefeito.classList.add("active");
+            });
+
+            btnFecharDefeito.addEventListener("click", function () {
+                defeitoModal.classList.remove("open");
+                btnAbrirDefeito.classList.remove("active");
+            });
+
+            defeitoModal.addEventListener("click", function (e) {
+                if (e.target === defeitoModal) {
+                    defeitoModal.classList.remove("open");
+                    btnAbrirDefeito.classList.remove("active");
+                }
+            });
+
+            document.getElementById("btnEnviarDefeito").addEventListener("click", function () {
+                const model = document.getElementById("def-model").value.trim();
+                const extra = document.getElementById("def-extra").value.trim();
+                const price = document.getElementById("def-price").value.trim();
+                const defects = Array.from(document.querySelectorAll(".defect-check:checked")).map(function (cb) {
+                    return cb.value;
+                });
+
+                if (!model) {
+                    alert("Digite o modelo do celular.");
+                    return;
+                }
+                if (defects.length === 0 && !extra) {
+                    alert("Marque pelo menos um defeito ou escreva o que está estragado.");
+                    return;
+                }
+
+                const listaDefeitos = defects.length > 0
+                    ? defects.map(function (d) { return "• " + d; }).join("\n")
+                    : "• Não marcado";
+
+                const texto =
+                    "Olá! Quero vender meu celular com defeito no *Mac Ceel e Beleza*.\n\n" +
+                    "*Modelo:* " + model + "\n" +
+                    "*Defeitos marcados:*\n" + listaDefeitos + "\n" +
+                    (extra ? "*Observações:* " + extra + "\n" : "") +
+                    "*Valor pretendido:* " + (price ? "R$ " + price : "A combinar");
+
+                window.location.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(texto);
+            });
+
+            document.getElementById("btnLoginAdmin").addEventListener("click", function () {
+                const pass = document.getElementById("admin-pass").value;
+                if (pass === ADMIN_PASSWORD) {
+                    isAdminLogged = true;
+                    document.getElementById("admin-login").style.display = "none";
+                    document.getElementById("admin-panel").style.display = "block";
+                    document.getElementById("admin-pass").value = "";
+                    renderProducts();
+                } else {
+                    alert("Senha incorreta!");
+                }
+            });
+
+            document.getElementById("btnLogoutAdmin").addEventListener("click", function () {
+                isAdminLogged = false;
+                document.getElementById("admin-login").style.display = "block";
+                document.getElementById("admin-panel").style.display = "none";
+                renderProducts();
+            });
+
+            document.getElementById("prod-img").addEventListener("change", function (event) {
+                const file = event.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    currentBase64Image = e.target.result;
+                    const preview = document.getElementById("preview-img");
+                    preview.src = currentBase64Image;
+                    preview.style.display = "block";
+                };
+                reader.readAsDataURL(file);
+            });
+
+            document.getElementById("btnAddProduct").addEventListener("click", function () {
+                const category = document.getElementById("prod-cat").value;
+                const name = document.getElementById("prod-name").value.trim();
+                const price = document.getElementById("prod-price").value.trim();
+                const desc = document.getElementById("prod-desc").value.trim();
+
+                if (!name || !price) {
+                    alert("Preencha pelo menos o nome e o preço!");
+                    return;
+                }
+
+                const newProduct = {
+                    id: Date.now(),
+                    category: category,
+                    name: name,
+                    price: price,
+                    desc: desc || "Disponível para pronta entrega.",
+                    image: currentBase64Image || "https://via.placeholder.com/300x300/121224/00f3ff?text=Sem+Foto"
+                };
+
+                products.unshift(newProduct);
+                try {
+                    localStorage.setItem("mac_ceel_products", JSON.stringify(products));
+                    alert("Produto publicado com sucesso!");
+                } catch (e) {
+                    alert("Imagem muito pesada para salvar no navegador. Tente uma foto menor.");
+                    products.shift();
+                    return;
+                }
+
+                document.getElementById("prod-name").value = "";
+                document.getElementById("prod-price").value = "";
+                document.getElementById("prod-desc").value = "";
+                document.getElementById("prod-img").value = "";
+                document.getElementById("preview-img").style.display = "none";
+                currentBase64Image = "";
+                renderProducts();
+            });
+
+            document.getElementById("searchInput").addEventListener("input", renderProducts);
+
+            function renderProducts() {
+                const search = document.getElementById("searchInput").value.toLowerCase();
+                const celGrid = document.getElementById("celulares-grid");
+                const belGrid = document.getElementById("beleza-grid");
+
+                celGrid.innerHTML = "";
+                belGrid.innerHTML = "";
+
+                let celCount = 0;
+                let belCount = 0;
+
+                products.forEach(function (p) {
+                    if (!p.name.toLowerCase().includes(search)) return;
+
+                    const msg = encodeURIComponent("Olá! Vim pelo site Mac Ceel e Beleza e quero pedir: *" + p.name + "* - R$ " + p.price);
+                    const waLink = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + msg;
+                    const cardClass = p.category === "beleza" ? "product-card beleza-card" : "product-card";
+
+                    const card = document.createElement("div");
+                    card.className = cardClass;
+                    card.innerHTML =
+                        '<img src="' + p.image + '" class="product-img" alt="' + p.name + '">' +
+                        '<div class="product-info">' +
+                            '<div>' +
+                                '<div class="product-title">' + p.name + '</div>' +
+                                '<div class="product-desc">' + p.desc + '</div>' +
+                            '</div>' +
+                            '<div>' +
+                                '<div class="product-price">R$ ' + p.price + '</div>' +
+                                '<a href="' + waLink + '" target="_blank" class="buy-btn">Pedir no WhatsApp</a>' +
+                            '</div>' +
+                        '</div>';
+
+                    if (isAdminLogged) {
+                        const delBtn = document.createElement("button");
+                        delBtn.type = "button";
+                        delBtn.className = "delete-btn";
+                        delBtn.textContent = "Excluir Produto";
+                        delBtn.addEventListener("click", function () {
+                            if (confirm("Deseja remover este produto?")) {
+                                products = products.filter(function (item) { return item.id !== p.id; });
+                                localStorage.setItem("mac_ceel_products", JSON.stringify(products));
+                                renderProducts();
+                            }
+                        });
+                        card.querySelector(".product-info > div:last-child").appendChild(delBtn);
+                    }
+
+                    if (p.category === "celulares") {
+                        celGrid.appendChild(card);
+                        celCount++;
+                    } else {
+                        belGrid.appendChild(card);
+                        belCount++;
+                    }
+                });
+
+                if (celCount === 0) celGrid.innerHTML = '<div class="empty-msg">Nenhum celular cadastrado no momento.</div>';
+                if (belCount === 0) belGrid.innerHTML = '<div class="empty-msg">Nenhum produto de beleza cadastrado no momento.</div>';
+            }
+
+            renderProducts();
+        })();
+    </script>
+</body>
+</html>
